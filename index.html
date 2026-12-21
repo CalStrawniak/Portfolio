@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cal Strawniak, Video Editor</title>
-<meta name="description" content="Video editor in Milwaukee. Premiere Pro and After Effects edits for social, commercial, and corporate video.">
+<title>Cal Strawniak, Video Editor &amp; Motion Designer</title>
+<meta name="description" content="Video editor and motion designer in Milwaukee. Premiere Pro and After Effects edits for social, commercial, and corporate video.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Cal Strawniak, Video Editor">
+<meta property="og:title" content="Cal Strawniak, Video Editor &amp; Motion Designer">
 <meta property="og:description" content="Premiere Pro and After Effects edits for social, commercial, and corporate video.">
 <meta property="og:url" content="https://calstrawniak.github.io/Portfolio/">
 <meta property="og:image" content="https://calstrawniak.github.io/Portfolio/preview.png">
@@ -167,6 +167,16 @@ section h2{font-size:clamp(2rem,4.5vw,3.25rem);font-weight:600;letter-spacing:-.
 .kv>div:last-child{border-bottom:0}
 .contact .btns{justify-content:center}
 @media (max-width:640px){.lane i{white-space:normal;font-size:.62rem;line-height:1.05;padding:0 .3rem}.lane i[style*="width:6%"]{padding:0;justify-content:center}section,section[data-title]{padding:3.5rem 0}.two{grid-template-columns:1fr;gap:2.5rem}.work a.item{grid-template-columns:1fr;gap:.15rem}.work h3,.work p,.work .go{grid-column:1}.work .go{text-align:left;margin-top:.25rem}}
+
+/* featured clip */
+.hero{padding-top:3.5rem}
+.feature{margin:0}
+.feature .player{margin-top:2.25rem}
+.feature video{display:block;width:100%;height:100%;object-fit:cover}
+.feature figcaption{max-width:38rem;margin:0 auto;color:var(--mute);font-size:.95rem}
+#fb{position:absolute;right:1rem;bottom:1rem;padding:.4rem .95rem;font-family:inherit;font-size:.85rem;line-height:1.4;background:rgba(20,20,28,.75);cursor:pointer}
+#fb:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (max-width:640px){.hero{padding-top:2.5rem}}
 </style>
 </head>
 <body>
@@ -176,8 +186,13 @@ section h2{font-size:clamp(2rem,4.5vw,3.25rem);font-weight:600;letter-spacing:-.
 <main>
 <div class="hero">
 <h1>Video editing portfolio</h1>
-<p class="lead">I’m Cal, a video editor in Milwaukee. I cut social, commercial, and corporate video in Premiere Pro and After Effects.</p>
+<p class="lead">I’m Cal, a video editor and motion designer in Milwaukee. I cut social, commercial, and corporate video in Premiere Pro and After Effects.</p>
 
+
+<figure class="feature">
+<div class="player"><video id="fv" src="forest-path.mp4" poster="forest-path.jpg" muted loop autoplay playsinline preload="metadata" aria-label="A walk down a wooded path that assembles itself from floating pieces, ending at a park bench"></video><button id="fb" class="btn" type="button">Pause</button></div>
+<figcaption>A personal piece I shot and built in After Effects. Nearly 1M views on TikTok.</figcaption>
+</figure>
 
 <div class="tl" data-title="Timeline: Sequence 01" aria-label="Editing timeline you can scrub with your pointer or arrow keys">
 <div class="lanes" id="lanes" tabindex="0" role="slider" aria-label="Timeline position" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0">
@@ -209,9 +224,7 @@ section h2{font-size:clamp(2rem,4.5vw,3.25rem);font-weight:600;letter-spacing:-.
 <h2>Selected work</h2>
 <div class="cols"><span>Name</span><span>Description</span><span>Link</span></div>
 <a class="item" href="https://www.tiktok.com/@stacyadamsstyle/video/7301808501335215406">
-<h3>Short-form social edit</h3><p>Vertical video cut for TikTok, paced for scrolling.</p><span class="go">Watch on TikTok</span></a>
-<a class="item" href="https://www.tiktok.com/t/ZP8f1JD4e/">
-<h3>Social campaign clip</h3><p>Quick-turn content, from the same short-form workflow.</p><span class="go">Watch on TikTok</span></a>
+<h3>Stacy Adams</h3><p>Vertical video cut for TikTok, paced for scrolling.</p><span class="go">Watch on TikTok</span></a>
 
 
 </section>
@@ -243,7 +256,7 @@ section h2{font-size:clamp(2rem,4.5vw,3.25rem);font-weight:600;letter-spacing:-.
 <section id="contact" class="contact" data-title="Export Settings">
 <h2>Have a video that needs cutting?</h2>
 <p>Email me a link to your footage, a reference video you like, where it will be posted, and your deadline. I’ll reply with a quote.</p>
-<dl class="kv"><div><dt>Email</dt><dd><a href="mailto:cstrawniak@me.com?subject=Video%20project%20inquiry">cstrawniak@me.com</a></dd></div><div><dt>TikTok</dt><dd><a href="https://www.tiktok.com/@calycocaly">@calycocaly</a></dd></div><div><dt>YouTube</dt><dd><a href="https://youtube.com/@calvinstrawniak3743">Cal Strawniak on YouTube</a></dd></div></dl>
+<dl class="kv"><div><dt>Email</dt><dd><a href="mailto:cstrawniak@me.com?subject=Video%20project%20inquiry">cstrawniak@me.com</a></dd></div><div><dt>YouTube</dt><dd><a href="https://youtube.com/@calvinstrawniak3743">Cal Strawniak on YouTube</a></dd></div></dl>
 <div class="btns"><a class="btn main" href="mailto:cstrawniak@me.com?subject=Video%20project%20inquiry">Email me</a></div>
 </section>
 </main>
@@ -281,6 +294,16 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     if(k<1)raf=requestAnimationFrame(step);else raf=null;
   })(performance.now());
 }else{set(.62)}
+})();
+</script>
+<script>
+(function(){
+var v=document.getElementById('fv'),b=document.getElementById('fb');
+function l(){b.textContent=v.paused?'Play':'Pause'}
+v.addEventListener('play',l);v.addEventListener('pause',l);
+b.addEventListener('click',function(){v.paused?v.play():v.pause()});
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.autoplay=false;v.pause()}
+l();
 })();
 </script>
 </body>
